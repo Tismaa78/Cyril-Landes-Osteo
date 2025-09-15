@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logo Generator</title>
+</head>
+<body>
+    <canvas id="logoCanvas" width="200" height="80"></canvas>
+    <script>
+        const canvas = document.getElementById('logoCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Background
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, 200, 80);
+        
+        // Spine
+        ctx.strokeStyle = '#4A90E2';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(100, 15);
+        ctx.quadraticCurveTo(105, 25, 100, 35);
+        ctx.quadraticCurveTo(95, 45, 100, 55);
+        ctx.quadraticCurveTo(105, 65, 100, 75);
+        ctx.stroke();
+        
+        // Vertebrae
+        ctx.fillStyle = 'white';
+        ctx.strokeStyle = '#4A90E2';
+        ctx.lineWidth = 1;
+        for(let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            ctx.arc(100, 20 + i * 10, 2, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.stroke();
+        }
+        
+        // Left hand
+        ctx.fillStyle = '#F4C2A1';
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(70, 30, 8, 12, 0, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        
+        // Right hand
+        ctx.beginPath();
+        ctx.ellipse(130, 30, 8, 12, 0, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        
+        // Text
+        ctx.fillStyle = '#333';
+        ctx.font = 'bold 12px serif';
+        ctx.fillText('Cyril Landes', 70, 50);
+        ctx.fillText('Ostéopathe', 130, 50);
+        
+        // Download as PNG
+        const link = document.createElement('a');
+        link.download = 'logo.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    </script>
+</body>
+</html>
